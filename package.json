@@ -1,0 +1,15 @@
+{
+  "name": "task-25-flowapp",
+  "version": "1.0.0",
+  "description": "I made this project using HTML and Tailwind CSS.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "tailwindcss": "^3.4.10"
+  }
+}
