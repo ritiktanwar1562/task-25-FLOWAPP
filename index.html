@@ -8,6 +8,85 @@
     <title>FlowApp</title>
 
     <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    keyframes: {
+                        "slide-up": {
+                            "0%": { opacity: "0", transform: "translateY(40px)" },
+                            "100%": { opacity: "1", transform: "translateY(0)" },
+                        },
+                        "slide-in": {
+                            "0%": { opacity: "0", transform: "translateX(-40px)" },
+                            "100%": { opacity: "1", transform: "translateX(0)" },
+                        },
+                        "scale-in": {
+                            "0%": { opacity: "0", transform: "scale(0.8)" },
+                            "100%": { opacity: "1", transform: "scale(1)" },
+                        },
+                        "rotate-slow": {
+                            "0%": { transform: "rotate(0deg)" },
+                            "100%": { transform: "rotate(360deg)" },
+                        },
+                        morph: {
+                            "0%, 100%": { borderRadius: "42% 58% 65% 35% / 45% 45% 55% 55%" },
+                            "50%": { borderRadius: "65% 35% 40% 60% / 55% 65% 35% 45%" },
+                        },
+                        float: {
+                            "0%, 100%": { transform: "translateY(0px)" },
+                            "50%": { transform: "translateY(-18px)" },
+                        },
+                        glow: {
+                            "0%, 100%": { boxShadow: "0 0 20px 0px rgba(249,115,22,0.35)" },
+                            "50%": { boxShadow: "0 0 40px 10px rgba(249,115,22,0.55)" },
+                        },
+                    },
+                    animation: {
+                        "slide-up": "slide-up 0.8s ease-out both",
+                        "slide-in": "slide-in 0.8s ease-out both",
+                        "scale-in": "scale-in 0.6s ease-out both",
+                        "rotate-slow": "rotate-slow 12s linear infinite",
+                        morph: "morph 8s ease-in-out infinite",
+                        float: "float 6s ease-in-out infinite",
+                        glow: "glow 3s ease-in-out infinite",
+                    },
+                },
+            },
+        };
+    </script>
+
+    <style>
+        
+        .glass {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        
+        .tilt-wrap {
+            perspective: 1000px;
+        }
+        .tilt-card {
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            transform-style: preserve-3d;
+        }
+        .tilt-card:hover {
+            transform: rotateY(8deg) rotateX(6deg) translateY(-6px) scale(1.03);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        
+        .delay-1 { animation-delay: .15s; }
+        .delay-2 { animation-delay: .3s; }
+        .delay-3 { animation-delay: .45s; }
+        .delay-4 { animation-delay: .6s; }
+        .delay-5 { animation-delay: .75s; }
+        .delay-6 { animation-delay: .9s; }
+    </style>
 </head>
 
 <body class="bg-gradient-to-b from-orange-100 to-white text-gray-900 scroll-smooth">
@@ -81,15 +160,16 @@
 
         <!-- Floating Background Orbs -->
 
-<div class="absolute top-10 left-10 w-52 h-52 bg-orange-300 opacity-20 rounded-full blur-3xl animate-pulse"></div>
 
-<div class="absolute bottom-10 right-10 w-72 h-72 bg-pink-300 opacity-20 rounded-full blur-3xl animate-pulse"></div>
+<div class="absolute top-10 left-10 w-52 h-52 bg-orange-300 opacity-20 blur-3xl animate-float animate-morph"></div>
 
-<div class="absolute top-1/2 left-1/2 w-40 h-40 bg-purple-300 opacity-20 rounded-full blur-3xl animate-pulse"></div>
+<div class="absolute bottom-10 right-10 w-72 h-72 bg-pink-300 opacity-20 blur-3xl animate-float animate-morph delay-2"></div>
 
-<!-- Rotating Ring -->
+<div class="absolute top-1/2 left-1/2 w-40 h-40 bg-purple-300 opacity-20 blur-3xl animate-float animate-morph delay-3"></div>
 
-<div class="absolute top-32 right-32 w-72 h-72 border-4 border-orange-300/30 rounded-full animate-spin"></div>
+
+
+<div class="absolute top-32 right-32 w-72 h-72 border-4 border-orange-300/30 rounded-full animate-rotate-slow"></div>
 
    
         <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
@@ -99,13 +179,13 @@
             <div>
 
                 <span
-                    class="inline-block bg-orange-100 text-orange-600 px-4 py-2 rounded-full text-sm font-medium">
+                    class="inline-block bg-orange-100 text-orange-600 px-4 py-2 rounded-full text-sm font-medium animate-scale-in">
 
                     🚀 AI Workspace
 
                 </span>
 
-                <h1 class="text-5xl md:text-6xl font-bold leading-tight mt-6 animate-pulse">
+                <h1 class="text-5xl md:text-6xl font-bold leading-tight mt-6 animate-slide-in delay-1">
 
                     Write, Plan, Share.
 
@@ -119,7 +199,7 @@
 
                 </h1>
 
-                <p class="text-gray-600 mt-6 text-lg">
+                <p class="text-gray-600 mt-6 text-lg animate-slide-in delay-2">
 
                     Create notes, manage tasks and collaborate
                     with your team using AI in one simple workspace.
@@ -128,7 +208,7 @@
 
                 <!-- Buttons -->
 
-                <div class="relative flex flex-wrap gap-4 mt-8">
+                <div class="relative flex flex-wrap gap-4 mt-8 animate-slide-in delay-3">
 
                     <a href="#"
                         class="bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 rounded-lg shadow">
@@ -157,19 +237,19 @@
 
             </div>
 
-            <!-- Right Side Starts -->
+            
 
-            <div class="relative flex justify-center">
-                <!-- Dashboard Image -->
+            <div class="relative flex justify-center tilt-wrap">
+                
 
             <img src="images/dashboard.png"
             alt="Dashboard"
-            class="w-full max-w-lg rounded-3xl shadow-2xl relative z-10 transform rotate-2 hover:rotate-0 hover:scale-105 transition-all duration-500" >
+            class="tilt-card w-full max-w-lg rounded-3xl shadow-2xl relative z-10 transform rotate-2" >
 
         <!-- Tasks Card -->
 
         <div
-        class="absolute top-6 -left-8 bg-white/20 backdrop-blur-lg border border-white/30 rounded-2xl shadow-xl p-4 w-56 z-20">
+        class="glass absolute top-6 -left-8 rounded-2xl shadow-xl p-4 w-56 z-20 animate-float">
 
             <div class="flex items-center gap-3">
 
@@ -205,7 +285,7 @@
         <!-- Project Status Card -->
 
         <div
-        class="absolute top-24 -right-6 bg-white/20 backdrop-blur-lg border border-white/30 rounded-2xl shadow-xl p-4 w-52 z-20" >
+        class="glass absolute top-24 -right-6 rounded-2xl shadow-xl p-4 w-52 z-20 animate-float delay-2" >
 
             <h3 class="font-semibold mb-2">
 
@@ -227,7 +307,7 @@
         <!-- Team Activity Card -->
 
         <div
-        class="absolute bottom-20 left-8 bg-white/20 backdrop-blur-lg border border-white/30 rounded-2xl shadow-xl p-4 w-56 z-20" >
+        class="glass absolute bottom-20 left-8 rounded-2xl shadow-xl p-4 w-56 z-20 animate-float delay-3" >
 
             <h3 class="font-semibold mb-3">
 
@@ -275,9 +355,9 @@
         </p>
       </div>
   
-      <div class="grid md:grid-cols-3 gap-8">
+      <div class="grid md:grid-cols-3 gap-8 tilt-wrap">
   
-        <div class="bg-white rounded-2xl shadow-lg p-6 hover:scale-105 transition">
+        <div class="tilt-card glass shadow-lg p-6 rounded-2xl animate-slide-up delay-1">
           <div class="text-4xl mb-4">🤖</div>
           <h3 class="text-xl font-semibold">AI Automation</h3>
           <p class="text-gray-600 mt-2">
@@ -285,7 +365,7 @@
           </p>
         </div>
   
-        <div class="bg-white rounded-2xl shadow-lg p-6 hover:scale-105 transition">
+        <div class="tilt-card glass shadow-lg p-6 rounded-2xl animate-slide-up delay-2">
           <div class="text-4xl mb-4">⚡</div>
           <h3 class="text-xl font-semibold">Lightning Speed</h3>
           <p class="text-gray-600 mt-2">
@@ -293,7 +373,7 @@
           </p>
         </div>
   
-        <div class="bg-white rounded-2xl shadow-lg p-6 hover:scale-105 transition">
+        <div class="tilt-card glass shadow-lg p-6 rounded-2xl animate-slide-up delay-3">
           <div class="text-4xl mb-4">🔒</div>
           <h3 class="text-xl font-semibold">Secure Data</h3>
           <p class="text-gray-600 mt-2">
@@ -301,7 +381,7 @@
           </p>
         </div>
   
-        <div class="bg-white rounded-2xl shadow-lg p-6 hover:scale-105 transition">
+        <div class="tilt-card glass shadow-lg p-6 rounded-2xl animate-slide-up delay-4">
           <div class="text-4xl mb-4">📊</div>
           <h3 class="text-xl font-semibold">Analytics</h3>
           <p class="text-gray-600 mt-2">
@@ -309,7 +389,7 @@
           </p>
         </div>
   
-        <div class="bg-white rounded-2xl shadow-lg p-6 hover:scale-105 transition">
+        <div class="tilt-card glass shadow-lg p-6 rounded-2xl animate-slide-up delay-5">
           <div class="text-4xl mb-4">🔄</div>
           <h3 class="text-xl font-semibold">Real-time Sync</h3>
           <p class="text-gray-600 mt-2">
@@ -317,7 +397,7 @@
           </p>
         </div>
   
-        <div class="bg-white rounded-2xl shadow-lg p-6 hover:scale-105 transition">
+        <div class="tilt-card glass shadow-lg p-6 rounded-2xl animate-slide-up delay-6">
           <div class="text-4xl mb-4">👥</div>
           <h3 class="text-xl font-semibold">Collaboration</h3>
           <p class="text-gray-600 mt-2">
@@ -344,9 +424,9 @@
         </p>
       </div>
   
-      <div class="grid md:grid-cols-3 gap-8">
+      <div class="grid md:grid-cols-3 gap-8 tilt-wrap">
   
-        <div class="bg-white/20 backdrop-blur-lg border border-gray-200 rounded-2xl shadow-lg p-6 hover:scale-105 transition">
+        <div class="tilt-card glass rounded-2xl shadow-lg p-6 animate-slide-up delay-1">
           <div class="text-yellow-400 text-xl">⭐⭐⭐⭐⭐</div>
           <p class="mt-4 text-gray-600">
             "This AI workspace has completely changed the way our team works."
@@ -354,7 +434,7 @@
           <h4 class="mt-4 font-semibold">Rahul Sharma</h4>
         </div>
   
-        <div class="bg-white/20 backdrop-blur-lg border border-gray-200 rounded-2xl shadow-lg p-6 hover:scale-105 transition">
+        <div class="tilt-card glass rounded-2xl shadow-lg p-6 animate-slide-up delay-2">
           <div class="text-yellow-400 text-xl">⭐⭐⭐⭐⭐</div>
           <p class="mt-4 text-gray-600">
             "Very simple, fast and easy to use. Highly recommended."
@@ -362,7 +442,7 @@
           <h4 class="mt-4 font-semibold">Priya Singh</h4>
         </div>
   
-        <div class="bg-white/20 backdrop-blur-lg border border-gray-200 rounded-2xl shadow-lg p-6 hover:scale-105 transition">
+        <div class="tilt-card glass rounded-2xl shadow-lg p-6 animate-slide-up delay-3">
           <div class="text-yellow-400 text-xl">⭐⭐⭐⭐⭐</div>
           <p class="mt-4 text-gray-600">
             "Amazing collaboration features and beautiful interface."
@@ -448,7 +528,7 @@
         <div class="mt-8 flex justify-center gap-4">
 
             <a href="#"
-                class="bg-white text-orange-600 px-6 py-3 rounded-xl font-semibold shadow-lg hover:scale-105 transition duration-300">
+                class="animate-glow bg-white text-orange-600 px-6 py-3 rounded-xl font-semibold shadow-lg hover:scale-105 transition duration-300">
                 Get Started
             </a>
 
@@ -459,13 +539,11 @@
 
         </div>
 
-    </div>
+      </div>
 
-    <!-- Floating Circles -->
+    <div class="absolute w-40 h-40 bg-white/20 -top-10 -left-10 blur-3xl animate-float animate-morph"></div>
 
-    <div class="absolute w-40 h-40 bg-white/20 rounded-full -top-10 -left-10 blur-3xl"></div>
-
-    <div class="absolute w-56 h-56 bg-pink-300/20 rounded-full bottom-0 right-0 blur-3xl"></div>
+    <div class="absolute w-56 h-56 bg-pink-300/20 bottom-0 right-0 blur-3xl animate-float animate-morph delay-3"></div>
 
 </section>
 
